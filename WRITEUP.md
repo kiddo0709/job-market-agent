@@ -23,6 +23,8 @@ meaning and records the assumption. A second, optional pause lets the user edit 
 ## Failure modes
 - **Undercounted skills:** Adzuna cuts descriptions at 500 characters. In the Bangalore sample
   even SQL was found in only 5 of 57 postings, so skill rankings are weak evidence.
+- **Run-to-run variation:** the LLM's skill extraction differs slightly between runs, which can
+  reorder skills that only a few postings mention.
 - **Salary errors:** the pay period is guessed from the figure's size; only 5 of 57 Bangalore
   adverts disclosed pay.
 - **Outlook is a proxy:** postings measure demand, not the supply of candidates.
