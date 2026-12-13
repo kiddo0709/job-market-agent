@@ -100,7 +100,7 @@ def demand_stats(postings, now=None):
 
 def canonical_skill(name):
     cleaned = " ".join(name.split()).strip(" .,;")
-    return SKILL_ALIASES.get(cleaned.lower(), cleaned)
+    return SKILL_ALIASES.get(cleaned.lower(), cleaned[:1].upper() + cleaned[1:])
 
 
 def skill_stats(batch_results, top=10):
