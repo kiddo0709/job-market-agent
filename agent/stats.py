@@ -75,6 +75,25 @@ def pay_stats(postings, currency, rate=1.0):
     return result
 
 
+LEGAL_SUFFIXES = {"inc", "incorporated", "corp", "corporation", "ltd", "limited", "llc", "llp",
+                  "plc", "gmbh", "pvt", "private", "co", "company"}
+
+
+def employer_counts(postings):
+    """Count postings per employer, treating "Oracle" and "Oracle Corporation" as one."""
+    counts, names = Counter(), {}
+    for p in postings:
+        name = p["company"].strip()
+        parts = name.lower().replace(".", "").replace(",", " ").split()
+        while len(parts) > 1 and parts[-1] in LEGAL_SUFFIXES:
+            parts.pop()
+        if parts:
+            key = " ".join(parts)
+            counts[key] += 1
+            names[key] = min(name, names.get(key, name), key=len)
+    return Counter({names[key]: n for key, n in counts.items()})
+
+
 def demand_stats(postings, now=None):
     now = now or datetime.now(timezone.utc)
     ages = []
@@ -86,7 +105,7 @@ def demand_stats(postings, now=None):
             ages.append(max(0, (now - created).days))
         except ValueError:
             continue
-    employers = Counter(p["company"] for p in postings if p["company"])
+    employers = employer_counts(postings)
     return {
         "count": len(postings),
         "dated": len(ages),
@@ -99,7 +118,7 @@ def demand_stats(postings, now=None):
 
 
 def canonical_skill(name):
-    cleaned = " ".join(name.split()).strip(" .,;")
+    cleaned = " ".join(name.split()).rstrip(" .,;")      # keep the dot in ".NET"
     return SKILL_ALIASES.get(cleaned.lower(), cleaned[:1].upper() + cleaned[1:])
 
 

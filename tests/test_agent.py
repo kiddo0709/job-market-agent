@@ -143,3 +143,9 @@ def test_confidence_follows_supporting_postings():
     tags = {i.finding.split()[0]: i.confidence for i in build_insights(demand, pay, skills, "INR")
             if i.dimension == "Skills"}
     assert tags == {"SQL": "Low", "Excel": "High"}
+
+
+def test_employer_and_skill_name_variants():
+    companies = ["Oracle", "Oracle Corporation", "Oracle, Inc.", "IBM", ""]
+    assert stats.employer_counts([{"company": c} for c in companies]) == {"Oracle": 3, "IBM": 1}
+    assert stats.canonical_skill(".NET") == ".NET"
