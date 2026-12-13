@@ -4,6 +4,7 @@ from langgraph.types import Command
 from agent import config, stats
 from agent.filtering import dedupe, is_relevant
 from agent.graph import build_graph, open_store
+from agent.nodes import build_insights
 from agent.schemas import BatchSkills, MarketBrief, Narrative
 from agent.tools import AdzunaClient, make_search_tool
 from tests.fakes import FakeClient, FakeModel
@@ -133,3 +134,12 @@ def test_client_retries_then_reports_error():
 
     results, error = AdzunaClient("id", "key", Session(), sleep=lambda s: None).search_page("in", 1, {})
     assert results == [] and "timed out" in error and Session.calls == 3
+
+
+def test_confidence_follows_supporting_postings():
+    skills = {"analysed": 57, "top": [("SQL", 5), ("Excel", 40)]}
+    demand = {"count": 57, "distinct_employers": 50, "dated": 0, "top_employers": []}
+    pay = {"disclosure_share": 0.0, "used": 0}
+    tags = {i.finding.split()[0]: i.confidence for i in build_insights(demand, pay, skills, "INR")
+            if i.dimension == "Skills"}
+    assert tags == {"SQL": "Low", "Excel": "High"}
