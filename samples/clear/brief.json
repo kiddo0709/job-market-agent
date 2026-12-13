@@ -1,25 +1,25 @@
 {
   "role": "Data Analyst",
   "location": "Bangalore",
-  "summary": "The Bangalore market for Data Analysts features 57 relevant postings from 52 employers, with 21 posted in the last 7 days and a median age of 9 days. Only 9% of postings disclose pay, and specific skill mentions have low confidence counts across the dataset.",
+  "summary": "In Bangalore, the market for Data Analyst features 57 relevant postings from 50 employers, with 25 posted in the last 7 days and a median age of 9 days. Only 9% of postings disclose pay, and specific skill mentions have low confidence counts across the dataset.",
   "insights": [
     {
       "dimension": "Demand",
-      "finding": "57 relevant postings from 52 employers.",
+      "finding": "57 relevant postings from 50 employers.",
       "confidence": "High",
       "postings": 57
     },
     {
       "dimension": "Demand",
-      "finding": "21 of 57 were posted in the last 7 days; median age 9 days.",
+      "finding": "25 of 57 were posted in the last 7 days; median age 9 days.",
       "confidence": "High",
       "postings": 57
     },
     {
       "dimension": "Demand",
-      "finding": "Top employers: Eurofins GSC IT DC (3), Smiths Detection (2), Target (2), Euromonitor (2), India\u2019s first online school (1).",
+      "finding": "Top employers: Eurofins GSC IT DC (3), TE Connectivity (3), Smiths Detection (2), Target (2), Euromonitor (2).",
       "confidence": "Medium",
-      "postings": 10
+      "postings": 12
     },
     {
       "dimension": "Compensation",
@@ -35,19 +35,7 @@
     },
     {
       "dimension": "Skills",
-      "finding": "SQL is named in 5 of 57 postings (9%).",
-      "confidence": "Low",
-      "postings": 5
-    },
-    {
-      "dimension": "Skills",
-      "finding": "AI is named in 5 of 57 postings (9%).",
-      "confidence": "Low",
-      "postings": 5
-    },
-    {
-      "dimension": "Skills",
-      "finding": "Data Science is named in 4 of 57 postings (7%).",
+      "finding": "SQL is named in 4 of 57 postings (7%).",
       "confidence": "Low",
       "postings": 4
     },
@@ -60,6 +48,18 @@
     {
       "dimension": "Skills",
       "finding": "Python is named in 2 of 57 postings (4%).",
+      "confidence": "Low",
+      "postings": 2
+    },
+    {
+      "dimension": "Skills",
+      "finding": "Databricks is named in 2 of 57 postings (4%).",
+      "confidence": "Low",
+      "postings": 2
+    },
+    {
+      "dimension": "Skills",
+      "finding": "Salesforce is named in 2 of 57 postings (4%).",
       "confidence": "Low",
       "postings": 2
     }
@@ -76,19 +76,19 @@
     },
     "top_skills": [
       "SQL",
-      "AI",
-      "Data Science",
       "Power BI",
-      "Python"
+      "Python",
+      "Databricks",
+      "Salesforce"
     ]
   },
   "hiring_outlook": {
     "rating": "Competitive",
-    "reason": "57 postings from 52 employers are chasing similar candidates."
+    "reason": "57 postings from 50 employers are chasing similar candidates."
   },
   "run_notes": {
     "questions_and_answers": [],
-    "postings_fetched": 131,
+    "postings_fetched": 89,
     "postings_analysed": 57,
     "search_retries": 0,
     "search_plan": {
@@ -97,14 +97,14 @@
       "where": "Bangalore",
       "titles": [
         "Data Analyst",
-        "Business Data Analyst",
+        "Business Intelligence Analyst",
         "Analytics Specialist",
-        "Data Reporting Analyst"
+        "Data Insights Analyst"
       ],
       "broader_titles": [
+        "Data Scientist",
         "Business Analyst",
-        "Data Engineer",
-        "Data Scientist"
+        "Data Engineer"
       ],
       "seniority": null,
       "work_mode": null,
@@ -113,7 +113,6 @@
       "target": 150
     },
     "assumptions": [
-      "Assumed country code is in for Bangalore, India",
       "Pay period (hourly, monthly or yearly) was inferred from the size of each figure.",
       "Skills come from Adzuna's short description snippets, so they are undercounted.",
       "The outlook is inferred from demand signals; candidate supply was not measured."

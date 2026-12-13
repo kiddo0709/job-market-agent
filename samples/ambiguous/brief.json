@@ -1,0 +1,135 @@
+{
+  "role": "Software Engineer",
+  "location": "Austin",
+  "summary": "The market in Austin for Software Engineer shows high demand with 99 relevant postings from 54 employers, led by Oracle and Elastic. Only 17 percent of postings disclose pay, with a median of USD 169,050 a year based on low confidence data. Overall, the outlook for this role is competitive.",
+  "insights": [
+    {
+      "dimension": "Demand",
+      "finding": "99 relevant postings from 54 employers.",
+      "confidence": "High",
+      "postings": 99
+    },
+    {
+      "dimension": "Demand",
+      "finding": "55 of 99 were posted in the last 7 days; median age 6 days.",
+      "confidence": "High",
+      "postings": 99
+    },
+    {
+      "dimension": "Demand",
+      "finding": "Top employers: Oracle (16), Elastic (12), Amazon (6), IBM (3), Procore (3).",
+      "confidence": "High",
+      "postings": 40
+    },
+    {
+      "dimension": "Compensation",
+      "finding": "17% of postings disclose pay.",
+      "confidence": "High",
+      "postings": 99
+    },
+    {
+      "dimension": "Compensation",
+      "finding": "Median USD 169,050 a year; middle 50% from USD 150,000 to USD 188,000.",
+      "confidence": "Low",
+      "postings": 17
+    },
+    {
+      "dimension": "Skills",
+      "finding": "Java is named in 6 of 99 postings (6%).",
+      "confidence": "Low",
+      "postings": 6
+    },
+    {
+      "dimension": "Skills",
+      "finding": "APIs is named in 6 of 99 postings (6%).",
+      "confidence": "Low",
+      "postings": 6
+    },
+    {
+      "dimension": "Skills",
+      "finding": "Python is named in 5 of 99 postings (5%).",
+      "confidence": "Low",
+      "postings": 5
+    },
+    {
+      "dimension": "Skills",
+      "finding": "Linux is named in 4 of 99 postings (4%).",
+      "confidence": "Low",
+      "postings": 4
+    },
+    {
+      "dimension": "Skills",
+      "finding": "C/C++ is named in 4 of 99 postings (4%).",
+      "confidence": "Low",
+      "postings": 4
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer",
+    "salary_band": {
+      "low": 150000.0,
+      "median": 169050.0,
+      "high": 188000.0,
+      "currency": "USD",
+      "period": "year",
+      "based_on": 17
+    },
+    "top_skills": [
+      "Java",
+      "APIs",
+      "Python",
+      "Linux",
+      "C/C++"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "99 postings from 54 employers are chasing similar candidates."
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "What type of engineer are you looking for, such as software, mechanical, or civil?",
+        "answer": "Software Engineer"
+      },
+      {
+        "question": "Are you looking for positions in a specific city within Texas, or anywhere in the state?",
+        "answer": "Austin"
+      }
+    ],
+    "postings_fetched": 126,
+    "postings_analysed": 99,
+    "search_retries": 0,
+    "search_plan": {
+      "role": "Software Engineer",
+      "country": "us",
+      "where": "Austin",
+      "titles": [
+        "Software Engineer",
+        "Software Developer",
+        "Programmer",
+        "Software Coder"
+      ],
+      "broader_titles": [
+        "Systems Engineer",
+        "Application Developer",
+        "Engineering Analyst"
+      ],
+      "seniority": null,
+      "work_mode": null,
+      "max_days_old": 30,
+      "distance_km": 0,
+      "target": 150
+    },
+    "assumptions": [
+      "Assumed software engineering as the engineering discipline based on user response",
+      "Assumed Austin as the specific city in Texas based on user response",
+      "Assumed United States as the country based on Texas location",
+      "Pay period (hourly, monthly or yearly) was inferred from the size of each figure.",
+      "Skills come from Adzuna's short description snippets, so they are undercounted.",
+      "The outlook is inferred from demand signals; candidate supply was not measured."
+    ],
+    "errors": []
+  },
+  "data_source": "The Adzuna API (http://www.adzuna.co.uk/)"
+}

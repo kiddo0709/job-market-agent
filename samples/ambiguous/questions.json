@@ -1,0 +1,19 @@
+{
+  "request": {
+    "role": "Engineer",
+    "location": "Texas",
+    "seniority": null,
+    "work_mode": null,
+    "currency": null
+  },
+  "questions_and_answers": [
+    {
+      "question": "What type of engineer are you looking for, such as software, mechanical, or civil?",
+      "answer": "Software Engineer"
+    },
+    {
+      "question": "Are you looking for positions in a specific city within Texas, or anywhere in the state?",
+      "answer": "Austin"
+    }
+  ]
+}
