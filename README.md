@@ -6,6 +6,8 @@ and a hiring outlook. If the request is ambiguous, it pauses and asks first.
 
 Built with LangGraph and LangChain.
 
+**Live app:** https://job-market-agent-9jmxbazqjvufmmcgtmwm3g.streamlit.app/
+
 ## Setup
 
 Needs Python 3.11 or newer. On Windows, clone into a short path such as `C:\Projects`, because
