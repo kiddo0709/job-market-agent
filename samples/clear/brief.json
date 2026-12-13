@@ -1,0 +1,124 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "The Bangalore market for Data Analysts features 57 relevant postings from 52 employers, with 21 posted in the last 7 days and a median age of 9 days. Only 9% of postings disclose pay, and specific skill mentions have low confidence counts across the dataset.",
+  "insights": [
+    {
+      "dimension": "Demand",
+      "finding": "57 relevant postings from 52 employers.",
+      "confidence": "High",
+      "postings": 57
+    },
+    {
+      "dimension": "Demand",
+      "finding": "21 of 57 were posted in the last 7 days; median age 9 days.",
+      "confidence": "High",
+      "postings": 57
+    },
+    {
+      "dimension": "Demand",
+      "finding": "Top employers: Eurofins GSC IT DC (3), Smiths Detection (2), Target (2), Euromonitor (2), India\u2019s first online school (1).",
+      "confidence": "Medium",
+      "postings": 10
+    },
+    {
+      "dimension": "Compensation",
+      "finding": "9% of postings disclose pay.",
+      "confidence": "High",
+      "postings": 57
+    },
+    {
+      "dimension": "Compensation",
+      "finding": "Median INR 1,450,000 a year; middle 50% from INR 1,100,000 to INR 1,600,000.",
+      "confidence": "Low",
+      "postings": 5
+    },
+    {
+      "dimension": "Skills",
+      "finding": "SQL is named in 5 of 57 postings (9%).",
+      "confidence": "Low",
+      "postings": 5
+    },
+    {
+      "dimension": "Skills",
+      "finding": "AI is named in 5 of 57 postings (9%).",
+      "confidence": "Low",
+      "postings": 5
+    },
+    {
+      "dimension": "Skills",
+      "finding": "Data Science is named in 4 of 57 postings (7%).",
+      "confidence": "Low",
+      "postings": 4
+    },
+    {
+      "dimension": "Skills",
+      "finding": "Power BI is named in 3 of 57 postings (5%).",
+      "confidence": "Low",
+      "postings": 3
+    },
+    {
+      "dimension": "Skills",
+      "finding": "Python is named in 2 of 57 postings (4%).",
+      "confidence": "Low",
+      "postings": 2
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": {
+      "low": 1100000.0,
+      "median": 1450000.0,
+      "high": 1600000.0,
+      "currency": "INR",
+      "period": "year",
+      "based_on": 5
+    },
+    "top_skills": [
+      "SQL",
+      "AI",
+      "Data Science",
+      "Power BI",
+      "Python"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "57 postings from 52 employers are chasing similar candidates."
+  },
+  "run_notes": {
+    "questions_and_answers": [],
+    "postings_fetched": 131,
+    "postings_analysed": 57,
+    "search_retries": 0,
+    "search_plan": {
+      "role": "Data Analyst",
+      "country": "in",
+      "where": "Bangalore",
+      "titles": [
+        "Data Analyst",
+        "Business Data Analyst",
+        "Analytics Specialist",
+        "Data Reporting Analyst"
+      ],
+      "broader_titles": [
+        "Business Analyst",
+        "Data Engineer",
+        "Data Scientist"
+      ],
+      "seniority": null,
+      "work_mode": null,
+      "max_days_old": 30,
+      "distance_km": 0,
+      "target": 150
+    },
+    "assumptions": [
+      "Assumed country code is in for Bangalore, India",
+      "Pay period (hourly, monthly or yearly) was inferred from the size of each figure.",
+      "Skills come from Adzuna's short description snippets, so they are undercounted.",
+      "The outlook is inferred from demand signals; candidate supply was not measured."
+    ],
+    "errors": []
+  },
+  "data_source": "The Adzuna API (http://www.adzuna.co.uk/)"
+}
