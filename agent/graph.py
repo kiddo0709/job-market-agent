@@ -10,6 +10,7 @@ from langgraph.store.sqlite import SqliteStore
 
 from . import nodes as n
 from .llm import load_models
+from .net import apply_network_settings
 from .state import AgentState, InputState
 from .tools import AdzunaClient, make_search_tool
 
@@ -23,6 +24,7 @@ def open_store(path="memory.sqlite"):
 
 
 def build_graph(models=None, search_tool=None, store=None, checkpointer=None, **node_options):
+    apply_network_settings()
     steps = n.Nodes(models or load_models(),
                     search_tool or make_search_tool(AdzunaClient()), **node_options)
 

@@ -5,15 +5,15 @@ import os
 from langchain.chat_models import init_chat_model
 from langchain_core.rate_limiters import InMemoryRateLimiter
 
-DEFAULT_MODEL = "google_genai:gemini-3.8-flash"
-DEFAULT_FALLBACK = "google_genai:gemini-3.5-flash-lite"
+DEFAULT_MODEL = "google_genai:gemini-3.5-flash-lite"
+DEFAULT_FALLBACK = "google_genai:gemini-3.1-flash-lite"
 
 
 def load_models():
     """Return [main, fallback] chat models named in the environment."""
     names = [os.getenv("MODEL") or DEFAULT_MODEL, os.getenv("FALLBACK_MODEL", DEFAULT_FALLBACK)]
     limiter = InMemoryRateLimiter(requests_per_second=0.15, max_bucket_size=3)  # about 9 a minute
-    return [init_chat_model(n, temperature=0, max_retries=2, timeout=120, rate_limiter=limiter)
+    return [init_chat_model(n, max_retries=1, timeout=90, rate_limiter=limiter)
             for n in names if n]
 
 
