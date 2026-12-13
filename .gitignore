@@ -11,3 +11,4 @@ assessment/
 *.pdf
 *.png
 *.jpg
+.streamlit/secrets.toml

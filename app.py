@@ -1,6 +1,7 @@
 """Web interface:  streamlit run app.py"""
 
 import json
+import os
 import uuid
 
 import streamlit as st
@@ -12,6 +13,11 @@ from agent.graph import build_graph, open_store
 load_dotenv()
 st.set_page_config(page_title="Hiring market brief", page_icon="📊")
 
+# On Streamlit Community Cloud there is no .env file: keys are entered as "secrets".
+try:
+    os.environ.update({k: v for k, v in st.secrets.items() if isinstance(v, str)})
+except FileNotFoundError:
+    pass  # running locally with .env
 
 @st.cache_resource
 def get_graph():
@@ -38,7 +44,7 @@ with st.form("request"):
     seniority = left.text_input("Seniority (optional)")
     work_mode = middle.selectbox("Work mode", ["", "remote", "on-site", "hybrid"])
     currency = right.text_input("Currency (optional)", placeholder="INR")
-    user = st.text_input("Your name (to remember currency and work mode)", value="default")
+    user = st.text_input("Your name (optional, to remember currency and work mode)")
     approve = st.checkbox("Let me approve the search plan before fetching")
     submitted = st.form_submit_button("Research")
 
@@ -46,7 +52,7 @@ if submitted:
     if not role.strip() or not location.strip():
         st.warning("Enter both a role and a location.")
     else:
-        st.session_state.config = {"configurable": {"thread_id": str(uuid.uuid4()), "user_id": user,
+        st.session_state.config = {"configurable": {"thread_id": str(uuid.uuid4()), "user_id": user.strip() or str(uuid.uuid4()),
                                                     "approve_plan": approve}}
         run({"request": {"role": role, "location": location, "seniority": seniority or None,
                          "work_mode": work_mode or None, "currency": currency or None}})
