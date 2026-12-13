@@ -21,8 +21,10 @@ re-read with the answers. It asks only once: if the answer is still vague, the a
 meaning and records the assumption. A second, optional pause lets the user edit the search plan.
 
 ## Failure modes
-- **Undercounted skills:** Adzuna returns only description snippets.
-- **Salary errors:** the pay period is guessed from the figure's size; few adverts disclose pay.
+- **Undercounted skills:** Adzuna cuts descriptions at 500 characters. In the Bangalore sample
+  even SQL was found in only 5 of 57 postings, so skill rankings are weak evidence.
+- **Salary errors:** the pay period is guessed from the figure's size; only 5 of 57 Bangalore
+  adverts disclosed pay.
 - **Outlook is a proxy:** postings measure demand, not the supply of candidates.
 - **Missed postings:** the title filter is strict and drops unusual wordings.
 - **Wrong reading of a vague request:** after one question the agent guesses.

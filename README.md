@@ -23,6 +23,8 @@ Fill in `.env` with a free [Adzuna](https://developer.adzuna.com) ID and key and
 
 ## Run
 
+If requests take a minute or more, your network's IPv6 may be broken: set `FORCE_IPV4=1` in `.env`.
+
 ```bash
 # web app
 streamlit run app.py
@@ -61,6 +63,7 @@ graph TD
 | `agent/stats.py` | Salary, demand, skill and outlook calculations |
 | `agent/filtering.py` | Relevance filter and de-duplication |
 | `agent/llm.py` | Models, retries, fallback model, rate limit |
+| `agent/net.py` | Optional IPv4-only switch |
 
 The LLM interprets the request, suggests job titles, makes the tool calls, extracts skills and
 writes the summary. Python computes every number.
@@ -74,12 +77,13 @@ writes the summary. Python computes every number.
 | Duplicate? | Same ID, or same title, company and location |
 | Broadening | Retry 1: related titles, 60 days, 50 km. Retry 2: 90 days, whole country |
 | Confidence | High: 30+ postings. Medium: 10-29. Low: under 10. Mixed evidence drops one level |
-| Mixed evidence | Pay: under 30% disclose, or the middle 50% is wider than half the median. Skills: in under 30% of postings. Employers: the top one has under 3 |
+| Mixed evidence | Pay: under 30% disclose, or the middle 50% is wider than half the median. Employers: the top one has under 3 |
 | Outlook | Hard to fill: 15+ employers and 60%+ of adverts older than 14 days. Competitive: 15+ employers or 50+ postings. Favourable: otherwise. Under 10 postings: Competitive, marked as too thin to judge |
 
 ## Known limitations
 
-- Adzuna returns only a snippet of each description, so skills are undercounted.
+- Adzuna returns only the first 500 characters of each description, so skills are badly
+  undercounted.
 - The hourly, monthly or yearly period of a salary is inferred from its size and can be wrong.
 - Salaries Adzuna has estimated are ignored, so few postings may remain for the salary range.
 - The outlook uses demand signals only. It does not know how many candidates exist.
